@@ -330,6 +330,139 @@
       }
       .install-card .close { margin-top: 20px; }
 
+      /* ---------- Perfil, planos salvos, suporte/termos ---------- */
+      .appbar.in-sub .back { display: inline-flex; }
+      .appbar.in-sub .brandwrap { display: none; }
+      .appbar.in-sub .logout { display: none; }
+      .subhead { display: none; font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: 1.2rem; }
+      .appbar.in-sub .subhead { display: block; }
+
+      .quick { display: flex; gap: 8px; margin: 0 0 16px; flex-wrap: wrap; }
+      .quick button {
+        flex: 1 1 30%; min-width: 100px; min-height: 48px; cursor: pointer;
+        background: var(--card); color: var(--pink-strong);
+        border: 1.5px solid var(--pink-strong); border-radius: 999px;
+        font-weight: 800; font-size: .86rem; padding: 10px 8px;
+      }
+      .quick button:active { background: var(--pink-soft); }
+
+      .invite {
+        background: linear-gradient(135deg, var(--plum-700), var(--plum-900));
+        color: #fff; border-radius: 18px; padding: 16px; margin: 0 0 16px;
+      }
+      .invite[hidden] { display: none; }
+      .invite b { font-family: "Playfair Display", Georgia, serif; font-size: 1.12rem; display: block; margin-bottom: 4px; }
+      .invite p { margin: 0 0 12px; font-size: .9rem; opacity: .92; line-height: 1.5; }
+      .invite .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .invite .go {
+        background: var(--pink-strong); color: #fff; border: 0; cursor: pointer;
+        border-radius: 999px; padding: 11px 18px; font-weight: 800; font-size: .9rem; min-height: 46px;
+      }
+      .invite .later {
+        background: transparent; color: #ffd9e8; border: 1.5px solid rgba(255,217,232,.6);
+        cursor: pointer; border-radius: 999px; padding: 11px 16px; font-weight: 700; font-size: .9rem; min-height: 46px;
+      }
+
+      .footlinks {
+        display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+        margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+      }
+      .footlinks button {
+        background: transparent; border: 0; cursor: pointer; color: var(--ink-soft);
+        font-weight: 700; font-size: .84rem; padding: 10px 8px; min-height: 42px;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+
+      .page { padding: 20px 16px 30px; }
+      .page h2 { font-size: 1.5rem; margin: 0 0 4px; font-weight: 800; }
+      .page h2 em { color: var(--pink-strong); font-style: italic; }
+      .page p.sub { color: var(--ink-soft); margin: 0 0 18px; font-size: .94rem; }
+      .page .field textarea, .page .field select {
+        width: 100%; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 14px; padding: 14px 16px; font-size: 1rem; font-family: inherit;
+      }
+      .page .field textarea:focus, .page .field select:focus { outline: 2px solid var(--pink); border-color: transparent; }
+      .page .field .dica { font-size: .8rem; color: var(--ink-soft); margin-top: 5px; display: block; }
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+      .chips button {
+        border: 1.5px solid var(--pink-strong); background: var(--card); color: var(--pink-strong);
+        border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: .88rem;
+        cursor: pointer; min-height: 46px; text-transform: capitalize;
+      }
+      .chips button.on { background: var(--pink-strong); color: #fff; }
+      .assinatura {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; margin-top: 20px; font-size: .9rem; line-height: 1.55;
+      }
+      .assinatura b { display: block; margin-bottom: 2px; }
+      .assinatura span { color: var(--ink-soft); }
+
+      .saved-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+        padding: 15px 16px; margin-bottom: 12px;
+      }
+      .saved-card .meta { font-size: .78rem; font-weight: 800; color: var(--pink-strong); margin-bottom: 4px; }
+      .saved-card .prev {
+        font-size: .92rem; line-height: 1.55; color: var(--ink); white-space: pre-wrap;
+        overflow-wrap: break-word; max-height: 4.7em; overflow: hidden;
+      }
+      .saved-card.open .prev { max-height: none; }
+      .saved-card .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .saved-card .acts button {
+        border: 1.5px solid var(--pink-strong); background: var(--pink-soft); color: var(--pink-strong);
+        border-radius: 999px; padding: 9px 16px; font-weight: 800; font-size: .84rem;
+        cursor: pointer; min-height: 42px;
+      }
+      .saved-card .acts button.danger { border-color: var(--err-ink); color: var(--err-ink); background: var(--err-bg); }
+      .empty {
+        text-align: center; color: var(--ink-soft); background: var(--card);
+        border: 1.5px dashed var(--line); border-radius: 18px; padding: 28px 20px; font-size: .94rem; line-height: 1.6;
+      }
+
+      .info-body { font-size: .96rem; line-height: 1.65; }
+      .info-body h3 { font-size: 1.08rem; margin: 20px 0 6px; font-weight: 800; }
+      .info-body p { margin: 0 0 10px; }
+      .info-body a { color: var(--pink-strong); font-weight: 800; }
+      .info-body ul { margin: 0 0 10px; padding-left: 20px; }
+
+      .chattools {
+        flex: none; display: flex; align-items: center; gap: 8px;
+        padding: 10px 14px 0; font-size: .78rem; color: var(--ink-soft); font-weight: 600;
+      }
+      .chattools .spacer { flex: 1; }
+      .chattools button {
+        background: var(--card); border: 1.5px solid var(--line); color: var(--pink-strong);
+        border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: .8rem;
+        cursor: pointer; min-height: 40px;
+      }
+      .msg .savebtn {
+        display: inline-block; margin: 9px 0 0 8px; background: var(--card);
+        color: var(--pink-strong); border: 1.5px solid var(--pink-strong);
+        border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: .82rem;
+        cursor: pointer; min-height: 40px; font-family: inherit;
+      }
+      .msg .savebtn.saved { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+
+      /* ---------- Pedidos prontos (chips do chat) ---------- */
+      .quickprompts { flex: none; padding: 12px 14px 2px; }
+      .quickprompts .qp-label {
+        font-size: .78rem; font-weight: 800; color: var(--ink-soft);
+        margin-bottom: 8px; display: block;
+      }
+      .qp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .qp-row button {
+        border: 1.5px solid var(--pink-strong); background: var(--card); color: var(--pink-strong);
+        border-radius: 999px; padding: 9px 15px; font-weight: 800; font-size: .84rem;
+        cursor: pointer; min-height: 42px; font-family: inherit;
+      }
+      .qp-row button:active { background: var(--pink-soft); }
+      .qp-row button[disabled] { opacity: .5; cursor: wait; }
+      .qp-row button.destaque {
+        background: var(--pink-strong); color: #fff;
+        box-shadow: 0 6px 18px rgba(232, 62, 140, .35);
+      }
+      .qp-row button.destaque:active { background: var(--pink); }
+
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; transition: none !important; }
       }
@@ -351,6 +484,7 @@
               <div class="st">online agora</div>
             </div>
           </div>
+          <div class="subhead" id="subhead">Meu perfil</div>
           <div class="spacer"></div>
           <button class="logout" id="logoutBtn" type="button">Sair</button>
         </div>
@@ -388,6 +522,12 @@
             </div>
 
             <div class="sig"><b>Dani Studio IA</b><br />Mini Experts · conteúdo sem travar</div>
+
+            <nav class="footlinks" aria-label="Suporte e informações">
+              <button type="button" data-info="suporte">Suporte</button>
+              <button type="button" data-info="termos">Termos de uso</button>
+              <button type="button" data-info="privacidade">Privacidade</button>
+            </nav>
           </form>
         </div>
 
@@ -396,6 +536,22 @@
           <div class="niches">
             <h2>Escolhe tua <em>Mini Expert</em></h2>
             <p class="sub">Toca no teu nicho e conversa direto com ela: <strong>Só consultar</strong> pra tirar dúvidas, ou <strong>Criar conteúdo</strong> pras ideias da semana.</p>
+
+            <div class="invite" id="profileInvite" hidden>
+              <b>Conta pra ela quem tu é 💗</b>
+              <p>Preenche teu perfil em 1 minutinho — o que tu vende, pra quem e teu jeitinho de falar. Aí a Mini Expert já monta tudo certinho pra tu, sem perguntar tudo de novo toda vez.</p>
+              <div class="row">
+                <button class="go" id="inviteGoBtn" type="button">Preencher meu perfil</button>
+                <button class="later" id="inviteLaterBtn" type="button">Agora não</button>
+              </div>
+            </div>
+
+            <div class="quick" aria-label="Atalhos">
+              <button type="button" id="goProfileBtn">👤 Meu perfil</button>
+              <button type="button" id="goSavedBtn">💾 Meus planos salvos</button>
+              <button type="button" data-info="suporte">💬 Suporte</button>
+            </div>
+
             <div class="grid" id="nicheGrid"></div>
             <div class="install-wrap">
               <button class="install-btn" type="button">
@@ -403,6 +559,12 @@
                 Salvar na tela do celular
               </button>
             </div>
+
+            <nav class="footlinks" aria-label="Suporte e informações">
+              <button type="button" data-info="suporte">Suporte</button>
+              <button type="button" data-info="termos">Termos de uso</button>
+              <button type="button" data-info="privacidade">Privacidade</button>
+            </nav>
           </div>
         </div>
 
@@ -422,8 +584,80 @@
               <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">◎ ChatGPT ↗</a>
             </div>
           </div>
+          <div class="quickprompts" aria-label="Pedidos prontos">
+            <span class="qp-label">👇 Pedidos prontos: toca num e ela entrega, sem digitar</span>
+            <div class="qp-row" id="quickChips"></div>
+          </div>
+          <div class="chattools">
+            <span>💾 Conversa guardada neste aparelho</span>
+            <span class="spacer"></span>
+            <button type="button" id="newChatBtn">↺ Nova conversa</button>
+          </div>
           <div class="thread" id="thread"></div>
           <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <!-- Meu perfil -->
+        <div class="view" id="viewProfile">
+          <form class="page" id="profileForm" novalidate>
+            <h2>Meu <em>perfil</em></h2>
+            <p class="sub">Conta uma vez só, mulher de fé: tua Mini Expert usa isso em toda conversa pra montar conteúdo do teu jeitinho. Fica guardado neste aparelho e tu pode mudar quando quiser.</p>
+
+            <div class="field">
+              <label for="pfNome">Teu nome</label>
+              <input id="pfNome" type="text" autocomplete="name" placeholder="Como tu quer ser chamada?" />
+            </div>
+            <div class="field">
+              <label for="pfVende">O que tu vende ou oferece?</label>
+              <textarea id="pfVende" rows="2" placeholder="Ex.: bolos caseiros e bolo no pote por encomenda"></textarea>
+            </div>
+            <div class="field">
+              <label for="pfPublico">Pra quem tu vende?</label>
+              <textarea id="pfPublico" rows="2" placeholder="Ex.: mães da minha cidade que fazem festinha em casa"></textarea>
+            </div>
+            <div class="field">
+              <label>Teu tom de voz</label>
+              <div class="chips" id="pfTom" role="group" aria-label="Tom de voz">
+                <button type="button" data-tom="acolhedor">Acolhedor</button>
+                <button type="button" data-tom="direto">Direto</button>
+                <button type="button" data-tom="divertido">Divertido</button>
+                <button type="button" data-tom="elegante">Elegante</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pfInstagram">Teu Instagram</label>
+              <input id="pfInstagram" type="text" autocomplete="off" placeholder="@teuinstagram" />
+            </div>
+            <div class="field">
+              <label for="pfObjetivo">Teu objetivo principal agora</label>
+              <textarea id="pfObjetivo" rows="2" placeholder="Ex.: vender toda semana pelo Instagram e encher minha agenda"></textarea>
+            </div>
+
+            <button class="btn" id="profileSaveBtn" type="submit">Salvar meu perfil</button>
+            <div class="status" id="profileStatus" role="status" aria-live="polite"></div>
+
+            <div class="assinatura">
+              <b>Minha assinatura</b>
+              <span id="assinaturaTexto">Acesso liberado pra tu usar as Mini Experts. 💗</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Meus planos salvos -->
+        <div class="view" id="viewSaved">
+          <div class="page">
+            <h2>Meus planos <em>salvos</em></h2>
+            <p class="sub">Tudo que tu salvou das respostas das Mini Experts fica aqui, guardado neste aparelho, pra tu voltar quando quiser.</p>
+            <div id="savedList"></div>
+          </div>
+        </div>
+
+        <!-- Suporte / Termos / Privacidade -->
+        <div class="view" id="viewInfo">
+          <div class="page">
+            <h2 id="infoTitle">Suporte</h2>
+            <div class="info-body" id="infoBody"></div>
+          </div>
         </div>
 
         <form class="composer" id="composer">
@@ -468,6 +702,17 @@
       var SUPABASE_URL = "https://mkqduyvogasgcjzendcz.supabase.co";
       var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_DY0RVaQumkpF5RS2AEEp-A_DGYaXJmm";
       var SESSION_KEY = "mini_experts_session";
+      var PROFILE_KEY = "mini_experts_perfil";
+      var CHATS_KEY = "mini_experts_conversas";
+      var SAVED_KEY = "mini_experts_planos_salvos";
+      var INVITE_KEY = "mini_experts_convite_perfil_dispensado";
+
+      /* Assinatura: estrutura pronta pra ligar com a Kiwify depois.
+         Por enquanto o acesso fica liberado pra ninguém travar —
+         quando a assinatura entrar, é aqui que o estado dela mora
+         (ativa, vencida, plano) e a tela passa a conferir daqui. */
+      var assinatura = { ativa: true, plano: "liberado", fonte: "pre-lancamento" };
+      function acessoLiberado() { return assinatura.ativa === true; }
 
       var NICHES = [
         { name: "Doces", emoji: "🍰", color: "#e75480", tag: "Pra confeiteiras que vendem por encomenda" },
@@ -508,13 +753,22 @@
       var sending = false;
 
       /* ---------- Telas ---------- */
+      var SUB_TITLES = {
+        viewProfile: "Meu perfil",
+        viewSaved: "Meus planos salvos",
+        viewInfo: "Informações"
+      };
+      var infoReturn = "viewNiches";
       function show(viewId) {
-        ["viewLogin", "viewNiches", "viewChat"].forEach(function (id) {
+        ["viewLogin", "viewNiches", "viewChat", "viewProfile", "viewSaved", "viewInfo"].forEach(function (id) {
           $(id).classList.toggle("active", id === viewId);
         });
         $("appbar").classList.toggle("in-chat", viewId === "viewChat");
+        $("appbar").classList.toggle("in-sub", !!SUB_TITLES[viewId]);
+        if (SUB_TITLES[viewId]) $("subhead").textContent = SUB_TITLES[viewId];
         $("appbar").classList.toggle("logged", !!session);
         $("composer").classList.toggle("on", viewId === "viewChat");
+        if (viewId === "viewNiches") refreshInvite();
       }
 
       function greeting() {
@@ -655,7 +909,7 @@
         // Manda o endereço desta tela pro link de confirmação voltar pra cá,
         // em vez de cair no endereço padrão do projeto (localhost:3000).
         // Na API REST do Supabase Auth isso vai como ?redirect_to= na URL.
-        var redirectTo = window.location.origin + window.location.pathname;
+        var redirectTo = "https://mini.danistudioia.com.br/";
         authRequest("/auth/v1/signup?redirect_to=" + encodeURIComponent(redirectTo), cred)
           .then(function (res) {
             setAuthBusy(false);
@@ -694,7 +948,10 @@
         clearStatus();
         show("viewLogin");
       });
-      $("backBtn").addEventListener("click", function () { show("viewNiches"); });
+      $("backBtn").addEventListener("click", function () {
+        var inInfo = $("viewInfo").classList.contains("active");
+        show(inInfo ? infoReturn : "viewNiches");
+      });
 
       /* ---------- Nichos ---------- */
       var grid = $("nicheGrid");
@@ -715,6 +972,258 @@
         btn.appendChild(tag);
         btn.addEventListener("click", function () { openChat(niche); });
         grid.appendChild(btn);
+      });
+
+      /* ---------- Perfil da assinante (guardado neste aparelho) ---------- */
+      function loadJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function saveJSON(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+
+      var perfil = loadJSON(PROFILE_KEY, null);
+      var perfilTom = (perfil && perfil.tom) || "";
+
+      function perfilPreenchido() {
+        return !!(perfil && (perfil.nome || perfil.vende || perfil.publico || perfil.objetivo));
+      }
+      function perfilParaEnviar() {
+        if (!perfilPreenchido()) return null;
+        var out = {};
+        ["nome", "vende", "publico", "tom", "instagram", "objetivo"].forEach(function (k) {
+          if (perfil[k]) out[k] = perfil[k];
+        });
+        return out;
+      }
+      function refreshInvite() {
+        var dismissed = false;
+        try { dismissed = localStorage.getItem(INVITE_KEY) === "1"; } catch (e) {}
+        $("profileInvite").hidden = perfilPreenchido() || dismissed;
+      }
+      function fillProfileForm() {
+        var p = perfil || {};
+        $("pfNome").value = p.nome || "";
+        $("pfVende").value = p.vende || "";
+        $("pfPublico").value = p.publico || "";
+        $("pfInstagram").value = p.instagram || "";
+        $("pfObjetivo").value = p.objetivo || "";
+        perfilTom = p.tom || "";
+        paintTomChips();
+        $("profileStatus").className = "status";
+        $("profileStatus").textContent = "";
+        $("assinaturaTexto").textContent = acessoLiberado()
+          ? "Acesso liberado pra tu usar as Mini Experts. 💗"
+          : "Tua assinatura não tá ativa no momento — fala com o suporte pra gente resolver juntinhas.";
+      }
+      function paintTomChips() {
+        var chips = $("pfTom").querySelectorAll("button");
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].classList.toggle("on", chips[i].getAttribute("data-tom") === perfilTom);
+        }
+      }
+      $("pfTom").addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("button[data-tom]") : null;
+        if (!btn) return;
+        perfilTom = perfilTom === btn.getAttribute("data-tom") ? "" : btn.getAttribute("data-tom");
+        paintTomChips();
+      });
+      $("profileForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ig = $("pfInstagram").value.trim();
+        if (ig && ig.charAt(0) !== "@") ig = "@" + ig;
+        perfil = {
+          nome: $("pfNome").value.trim(),
+          vende: $("pfVende").value.trim(),
+          publico: $("pfPublico").value.trim(),
+          tom: perfilTom,
+          instagram: ig,
+          objetivo: $("pfObjetivo").value.trim()
+        };
+        saveJSON(PROFILE_KEY, perfil);
+        $("pfInstagram").value = ig;
+        var st = $("profileStatus");
+        st.className = "status show ok";
+        st.textContent = perfilPreenchido()
+          ? "Perfil salvo, mulher de fé! 💗 Tuas Mini Experts já vão usar isso nas próximas conversas."
+          : "Salvei, mas tá tudo em branquinho — conta pelo menos o que tu vende pra ela te ajudar melhor. 💗";
+      });
+      function openProfile() { fillProfileForm(); show("viewProfile"); }
+      $("goProfileBtn").addEventListener("click", openProfile);
+      $("inviteGoBtn").addEventListener("click", openProfile);
+      $("inviteLaterBtn").addEventListener("click", function () {
+        try { localStorage.setItem(INVITE_KEY, "1"); } catch (e) {}
+        refreshInvite();
+      });
+
+      /* ---------- Histórico de conversas por nicho ---------- */
+      function loadChats() { return loadJSON(CHATS_KEY, {}); }
+      function persistChat() {
+        if (!currentNiche) return;
+        var chats = loadChats();
+        if (chatHistory.length) {
+          chats[currentNiche.name] = {
+            modo: currentMode,
+            messages: chatHistory.slice(-40),
+            atualizadoEm: Date.now()
+          };
+        } else {
+          delete chats[currentNiche.name];
+        }
+        saveJSON(CHATS_KEY, chats);
+      }
+
+      /* ---------- Planos salvos ---------- */
+      function loadSaved() { return loadJSON(SAVED_KEY, []); }
+      function isSaved(nicheName, text) {
+        return loadSaved().some(function (p) { return p.nicho === nicheName && p.texto === text; });
+      }
+      function savePlan(nicheName, text) {
+        var planos = loadSaved();
+        if (planos.some(function (p) { return p.nicho === nicheName && p.texto === text; })) return;
+        planos.unshift({
+          id: "p" + Date.now() + Math.floor(Math.random() * 1000),
+          nicho: nicheName,
+          texto: text,
+          criadoEm: Date.now()
+        });
+        saveJSON(SAVED_KEY, planos.slice(0, 100));
+      }
+      function fmtDate(ts) {
+        var d = new Date(ts);
+        var dd = ("0" + d.getDate()).slice(-2);
+        var mm = ("0" + (d.getMonth() + 1)).slice(-2);
+        return dd + "/" + mm + "/" + d.getFullYear();
+      }
+      function renderSaved() {
+        var list = $("savedList");
+        list.innerHTML = "";
+        var planos = loadSaved();
+        if (!planos.length) {
+          var empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "Ainda não tem nada salvo por aqui, mulher de fé. 💗 Quando uma Mini Expert montar um plano que tu amar, toca em 💾 Salvar na resposta dela e ele vem morar aqui.";
+          list.appendChild(empty);
+          return;
+        }
+        planos.forEach(function (plano) {
+          var card = document.createElement("div");
+          card.className = "saved-card";
+          var meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = (plano.nicho === "Estrategista de Vendas" ? plano.nicho : "Mini Expert de " + plano.nicho) + " · " + fmtDate(plano.criadoEm);
+          var prev = document.createElement("div");
+          prev.className = "prev";
+          renderRich(prev, plano.texto);
+          var acts = document.createElement("div");
+          acts.className = "acts";
+
+          var openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.textContent = "Abrir";
+          openBtn.addEventListener("click", function () {
+            var open = card.classList.toggle("open");
+            openBtn.textContent = open ? "Fechar" : "Abrir";
+          });
+
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.textContent = "📋 Copiar";
+          copyBtn.addEventListener("click", function () {
+            copyText(String(plano.texto).replace(/\*\*/g, ""), copyBtn, "📋 Copiar");
+          });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger";
+          delBtn.textContent = "Apagar";
+          var armed = false;
+          delBtn.addEventListener("click", function () {
+            if (!armed) {
+              armed = true;
+              delBtn.textContent = "Apagar mesmo?";
+              setTimeout(function () { armed = false; delBtn.textContent = "Apagar"; }, 3500);
+              return;
+            }
+            saveJSON(SAVED_KEY, loadSaved().filter(function (p) { return p.id !== plano.id; }));
+            renderSaved();
+          });
+
+          acts.appendChild(openBtn);
+          acts.appendChild(copyBtn);
+          acts.appendChild(delBtn);
+          card.appendChild(meta);
+          card.appendChild(prev);
+          card.appendChild(acts);
+          list.appendChild(card);
+        });
+      }
+      $("goSavedBtn").addEventListener("click", function () {
+        renderSaved();
+        show("viewSaved");
+      });
+
+      /* ---------- Suporte, termos e privacidade ---------- */
+      var INFO = {
+        suporte: {
+          title: "Suporte",
+          html:
+            "<p>Precisou de ajuda, mulher de fé? Fala com a gente pelo e-mail:</p>" +
+            "<p><a href=\"mailto:digitalmulherdefe@gmail.com\">digitalmulherdefe@gmail.com</a></p>" +
+            "<h3>Horário de atendimento</h3>" +
+            "<p>De <strong>segunda a sexta, das 10h às 18h</strong> (horário de Brasília). Em feriados a gente descansa e responde no próximo dia útil.</p>" +
+            "<h3>Pra te ajudar mais rápido</h3>" +
+            "<ul><li>Conta o que aconteceu e em qual Mini Expert foi.</li>" +
+            "<li>Se apareceu um erro, manda um print da tela.</li>" +
+            "<li>Usa o mesmo e-mail da tua conta, se puder.</li></ul>" +
+            "<p>Assuntos de pagamento, reembolso ou acesso a gente resolve contigo por lá, com calma e transparência. 💗</p>"
+        },
+        termos: {
+          title: "Termos de uso",
+          html:
+            "<p>Em linguagem simples, mulher de fé:</p>" +
+            "<h3>O que são as Mini Experts</h3>" +
+            "<p>São assistentes de inteligência artificial da <strong>Dani Studio IA</strong> que te ajudam com ideias, conteúdo, legendas, roteiros e organização do teu trabalho, uma pra cada nicho.</p>" +
+            "<h3>Usa com sabedoria</h3>" +
+            "<ul><li>A IA pode errar. Confere preços, datas, nomes e informações antes de postar ou vender.</li>" +
+            "<li>Nas áreas de saúde, direito, contabilidade e treino, a Mini Expert monta rascunhos e orientações gerais — quem valida é a profissional. Ela não substitui consulta nem atendimento.</li>" +
+            "<li>Nunca inventa resultado, depoimento ou promessa de venda: o que tu publicar precisa ser verdade.</li>" +
+            "<li>Imagens geradas com IA ficam parecidas contigo, mas não são fotos reais tuas. Confere antes de postar.</li></ul>" +
+            "<h3>Tua conta e teu acesso</h3>" +
+            "<p>Cuida do teu e-mail e da tua senha, sem compartilhar com ninguém. O acesso às Mini Experts pode passar a ser por assinatura; se isso acontecer, as condições são apresentadas pra tu antes de qualquer cobrança, sem surpresa.</p>" +
+            "<h3>Conteúdo que tu cria</h3>" +
+            "<p>O que tu montar com a ajuda das Mini Experts é teu, pra usar no teu trabalho e nas tuas redes.</p>"
+        },
+        privacidade: {
+          title: "Privacidade",
+          html:
+            "<p>Transparência, do jeitinho que tu merece:</p>" +
+            "<h3>O que fica guardado neste aparelho</h3>" +
+            "<p>Teu <strong>perfil</strong>, teu <strong>histórico de conversas</strong> por nicho e teus <strong>planos salvos</strong> ficam guardados no navegador do teu celular ou computador. Se tu trocar de aparelho ou limpar os dados do navegador, eles não vão junto.</p>" +
+            "<h3>O que vai pro servidor</h3>" +
+            "<p>Pra Mini Expert te responder, tua mensagem e o teu perfil (se tu preencheu) são enviados ao servidor e à inteligência artificial que gera a resposta. Teu login é guardado com segurança pelo Supabase, que cuida das contas.</p>" +
+            "<h3>O que a gente não faz</h3>" +
+            "<ul><li>Não vende teus dados pra ninguém.</li>" +
+            "<li>Não usa tua conversa pra outra coisa além de te responder e melhorar o serviço.</li></ul>" +
+            "<h3>Tu no controle</h3>" +
+            "<p>Tu pode apagar planos salvos aqui no app, começar uma conversa nova quando quiser e limpar tudo de uma vez apagando os dados deste site nas configurações do navegador. Dúvida sobre teus dados? Escreve pra <a href=\"mailto:digitalmulherdefe@gmail.com\">digitalmulherdefe@gmail.com</a>.</p>"
+        }
+      };
+      function openInfo(key) {
+        var info = INFO[key];
+        if (!info) return;
+        infoReturn = session ? "viewNiches" : "viewLogin";
+        $("infoTitle").textContent = info.title;
+        $("subhead").textContent = info.title;
+        $("infoBody").innerHTML = info.html;
+        show("viewInfo");
+        $("subhead").textContent = info.title;
+      }
+      document.querySelectorAll("[data-info]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openInfo(btn.getAttribute("data-info")); });
       });
 
       /* ---------- Chat ---------- */
@@ -807,6 +1316,21 @@
           });
           div.appendChild(document.createElement("br"));
           div.appendChild(copyBtn);
+          var nicheName = currentNiche ? currentNiche.name : "";
+          var saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "savebtn";
+          function paintSave() {
+            var ja = isSaved(nicheName, text);
+            saveBtn.textContent = ja ? "Salvo ✓" : "💾 Salvar";
+            saveBtn.classList.toggle("saved", ja);
+          }
+          paintSave();
+          saveBtn.addEventListener("click", function () {
+            savePlan(nicheName, text);
+            paintSave();
+          });
+          div.appendChild(saveBtn);
           if (prompt) {
             var hint = document.createElement("span");
             hint.style.display = "block";
@@ -842,6 +1366,7 @@
           addNote(mode === "criar"
             ? "✨ Modo Criar conteúdo: pede as ideias da semana, legendas e roteiros."
             : "🔍 Modo Só consultar: pergunta qualquer coisa do teu nicho.");
+          persistChat();
         }
       }
       $("modeConsultBtn").addEventListener("click", function () {
@@ -851,14 +1376,79 @@
         if (currentMode !== "criar") setMode("criar", true);
       });
 
-      function openChat(niche) {
+      /* ---------- Pedidos prontos por nicho ---------- */
+      function quickPromptsFor(niche) {
+        var nome = niche.name;
+        var promptsImagem = nome === "Ensaio Fotográfico Profissional"
+          ? "Quero prompts prontos para gerar imagens do meu ensaio fotográfico no gerador gratuito: monta 5 prompts completos e variados pra semana, cada um em bloco de código prontinho pra copiar e colar, com pose, look, cenário e luz."
+          : "Quero prompts prontos para gerar imagens do meu conteúdo de " + nome + " no gerador gratuito: monta 5 prompts completos e variados, cada um em bloco de código prontinho pra copiar e colar, combinando com o que eu vendo e com meu perfil.";
+        var chips = [
+          { label: "🎨 Quero prompts para imagens", destaque: true, texto: promptsImagem },
+          { label: "📅 Monta minha semana de conteúdo",
+            texto: "Monta minha semana de conteúdo completa, de segunda a domingo, estratégica e diferente: cada dia com objetivo, gancho, ideia do post, legenda pronta, CTA e prompt da imagem." },
+          { label: "🎬 Ideia de Reel pra hoje",
+            texto: "Me dá uma ideia de Reel pra postar hoje no meu nicho: gancho dos 3 primeiros segundos, roteiro falado cena a cena, texto da tela, legenda e CTA." },
+          { label: "✍️ Legenda pronta pra postar",
+            texto: "Escreve uma legenda pronta pra eu postar hoje, no meu tom de voz, com gancho na primeira linha, chamada pra ação no final e palavras-chave do meu nicho." },
+          { label: "📱 Stories que vendem",
+            texto: "Monta uma sequência de Stories que vendem pra hoje: cada tela com o que falar ou escrever, enquete ou caixinha pra interagir e o CTA final pra chamar no direct." }
+        ];
+        if (nome === "Estrategista de Vendas") {
+          chips.push({ label: "🎯 Funil de vendas",
+            texto: "Monta meu funil de vendas completo com método irresistível: atração, captura, aquecimento, oferta, quebra de objeções e fechamento, passo a passo pra eu executar esta semana, sem inventar preço nem promessa." });
+          chips.push({ label: "🛡️ Quebra de objeções",
+            texto: "Lista as principais objeções de quem pensa em comprar de mim e escreve a resposta pronta pra cada uma, com verdade e sem pressão." });
+        } else if (nome === "Ensaio Fotográfico Profissional") {
+          chips.push({ label: "📸 Ensaio da semana",
+            texto: "Monta meu ensaio fotográfico da semana: 5 fotos em estilos variados e descontraídos pra postar no decorrer da semana, cada uma com prompt completo em bloco de código e legenda combinando." });
+          chips.push({ label: "💼 Foto profissional pro perfil",
+            texto: "Quero um prompt pra gerar minha foto profissional de perfil: elegante, confiante e com a minha cara, prontinho pra copiar e colar no gerador gratuito, com dica de legenda de apresentação." });
+        } else if (nome === "Fé e devocional") {
+          chips.push({ label: "🙏 Devocional de hoje",
+            texto: "Monta o devocional completo de hoje pra minha audiência: tema, versículo, reflexão acolhedora, oração, desafio do dia e legenda pronta pra postar." });
+          chips.push({ label: "🛡️ Quebra de objeções",
+            texto: "Me ajuda a responder com amor quem comenta que não tem tempo pra Deus ou que já tentou e desistiu: respostas prontas e acolhedoras pra eu usar nos comentários e no direct." });
+        } else {
+          chips.push({ label: "🛡️ Quebra de objeções",
+            texto: "Lista as principais objeções de quem pensa em comprar de mim no meu nicho e escreve a resposta pronta pra cada uma, pra eu usar nos Stories, nos comentários e no direct." });
+        }
+        return chips;
+      }
+
+      function setChipsDisabled(disabled) {
+        var btns = $("quickChips").querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) btns[i].disabled = disabled;
+      }
+
+      function renderQuickChips(niche) {
+        var row = $("quickChips");
+        row.innerHTML = "";
+        quickPromptsFor(niche).forEach(function (chip) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = chip.label;
+          if (chip.destaque) btn.className = "destaque";
+          btn.addEventListener("click", function () {
+            if (sending) return;
+            setMode("criar", false);
+            sendText(chip.texto);
+          });
+          row.appendChild(btn);
+        });
+      }
+
+      function openChat(niche, fresh) {
         currentNiche = niche;
         chatHistory = [];
         $("thread").innerHTML = "";
         $("barAvatar").textContent = niche.emoji;
         $("barAvatar").style.background = niche.color;
         $("barName").textContent = niche.title || ("Mini Expert de " + niche.name);
-        setMode("consultar", false);
+
+        renderQuickChips(niche);
+        var savedChat = fresh ? null : loadChats()[niche.name];
+        var restored = !!(savedChat && savedChat.messages && savedChat.messages.length);
+        setMode(restored && savedChat.modo === "criar" ? "criar" : "consultar", false);
         show("viewChat");
         if (niche.warn) {
           var warn = document.createElement("div");
@@ -866,12 +1456,29 @@
           warn.innerHTML = niche.warn;
           $("thread").appendChild(warn);
         }
-        addBubble("expert",
-          greeting() + ", mulher de fé! 💗 Sou tua " + (niche.title || ("Mini Expert de " + niche.name)) + ".\n\n" +
-          "Aqui dentro tu escolhe como quer conversar: toca em 🔍 Só consultar pra tirar qualquer dúvida do teu nicho, ou em ✨ Criar conteúdo pra eu montar as ideias da semana pra tu.\n\n" +
-          "Me conta: o que tu quer resolver ou criar hoje?", { noCopy: true });
+        if (restored) {
+          chatHistory = savedChat.messages.slice();
+          addNote("💗 Voltamos de onde a gente parou, mulher de fé");
+          chatHistory.forEach(function (m) {
+            addBubble(m.role === "user" ? "me" : "expert", m.content);
+          });
+          scrollThread();
+        } else {
+          var nome = perfil && perfil.nome ? ", " + perfil.nome.split(" ")[0] : "";
+          addBubble("expert",
+            greeting() + nome + ", mulher de fé! 💗 Sou tua " + (niche.title || ("Mini Expert de " + niche.name)) + ".\n\n" +
+            "Aqui dentro tu escolhe como quer conversar: toca em 🔍 Só consultar pra tirar qualquer dúvida do teu nicho, ou em ✨ Criar conteúdo pra eu montar as ideias da semana pra tu.\n\n" +
+            "E nem precisa digitar, viu? Toca num dos pedidos prontos aqui em cima — tipo 🎨 Quero prompts para imagens — que eu entrego prontinho. Ou escreve do teu jeitinho aqui embaixo. 💗", { noCopy: true });
+        }
         setTimeout(function () { $("input").focus(); }, 60);
       }
+      $("newChatBtn").addEventListener("click", function () {
+        if (!currentNiche || sending) return;
+        var chats = loadChats();
+        delete chats[currentNiche.name];
+        saveJSON(CHATS_KEY, chats);
+        openChat(currentNiche, true);
+      });
 
       function chatRequest() {
         return fetch(SUPABASE_URL + "/functions/v1/mini-experts-chat", {
@@ -884,6 +1491,7 @@
           body: JSON.stringify({
             nicho: currentNiche.name,
             modo: currentMode,
+            perfil: perfilParaEnviar(),
             // Manda só o trecho recente e encurta as respostas antigas da
             // Mini Expert: conversa pesada demora mais, gasta o limite
             // gratuito da IA e aumenta a chance de erro no retorno.
@@ -1001,18 +1609,21 @@
         if (sending) return;
         sending = true;
         $("sendBtn").disabled = true;
+        setChipsDisabled(true);
         $("typing").classList.add("on");
         scrollThread();
 
         function finish() {
           sending = false;
           $("sendBtn").disabled = false;
+          setChipsDisabled(false);
           $("typing").classList.remove("on");
           scrollThread();
         }
 
         function acceptAnswer(resposta) {
           chatHistory.push({ role: "assistant", content: resposta });
+          persistChat();
           addBubble("expert", resposta);
           finish();
         }
@@ -1081,15 +1692,21 @@
         attemptRequest(0, false);
       }
 
+      function sendText(text) {
+        if (!text || sending) return;
+        addBubble("me", text);
+        chatHistory.push({ role: "user", content: text });
+        persistChat();
+        requestAnswer();
+      }
+
       function sendMessage() {
         var input = $("input");
         var text = input.value.trim();
         if (!text || sending) return;
         input.value = "";
         input.style.height = "auto";
-        addBubble("me", text);
-        chatHistory.push({ role: "user", content: text });
-        requestAnswer();
+        sendText(text);
       }
 
       $("composer").addEventListener("submit", function (e) {
@@ -1134,7 +1751,7 @@
           return;
         }
         try {
-          window.history.replaceState(null, "", window.location.origin + window.location.pathname + window.location.search);
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
         } catch (e) {}
       })();
 
