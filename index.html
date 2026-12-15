@@ -1679,6 +1679,10 @@
             return;
           }
           if (res.status === 401) { sessionExpired(); return; }
+          if (res.status === 403) {
+            addErrorBubble("Mulher de fé, tua assinatura das Mini Experts ainda não tá ativa neste e-mail. Assina aqui e usa o mesmo e-mail da compra pra entrar: https://pay.kiwify.com.br/7R7jMxv 💗");
+            finish(); return;
+          }
           if (isTransient(res) && attempt < RETRY_DELAYS.length) {
             retryLater(attempt, alreadyRenewed);
             return;
