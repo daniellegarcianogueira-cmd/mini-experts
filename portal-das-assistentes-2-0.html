@@ -808,7 +808,7 @@
   <section class="howto" aria-label="Como usar o portal">
     <div class="step"><span class="num">1</span><span><b>Escolha</b> sua assistente.</span></div>
     <div class="step"><span class="num">2</span><span>Toque em <b>Conversar</b>.</span></div>
-    <div class="step"><span class="num">3</span><span><b>Envie</b> no app de IA. Instruções longas vão copiadas completinhas em texto: é só colar e enviar.</span></div>
+    <div class="step"><span class="num">3</span><span><b>Envie</b> no app de IA. As instruções vão junto: já preenchidas, pela janelinha de compartilhar do celular, ou copiadas pra colar.</span></div>
   </section>
 
   <div class="toolbar">
@@ -932,7 +932,7 @@
         <div class="composer-actions">
           <button type="button" class="btn paste" id="chatCopyAll">📋 Copiar instruções completas</button>
         </div>
-        <p class="composer-note">As instruções dela vão completinhas em texto, sem você montar nada. Se forem longas, elas ficam copiadas: no app, cole e envie.</p>
+        <p class="composer-note">As instruções dela vão completinhas, sem você montar nada: já preenchidas no app, junto pela janelinha de compartilhar, ou copiadas pra colar e enviar.</p>
       </div>
     </div>
   </div>
@@ -1110,7 +1110,8 @@ function cardHtml(a){
   if(isNew(a)) badges += '<span class="badge new">✨ Nova</span>';
   badges += '<span class="badge">' + esc(a.category) + '</span>';
   badges += '<span class="badge access-copy">⚡ Abre direto no app</span>';
-  if(!plan.prefilled) badges += '<span class="badge paste">📋 Instruções completas pra colar</span>';
+  if(plan.mode === "share") badges += '<span class="badge paste">📤 Instruções vão junto</span>';
+  else if(!plan.prefilled) badges += '<span class="badge paste">📋 Instruções completas pra colar</span>';
   (a.tags || []).forEach(function(t){ badges += '<span class="badge">' + esc(t) + '</span>'; });
 
   var actions = "";
@@ -1125,7 +1126,10 @@ function cardHtml(a){
     actions += '<a class="btn ghost" href="' + esc(a.referenceImage) + '" download data-act="open" data-id="' + a.id + '">Baixar imagem de referência</a>';
   }
   var note = "";
-  if(plan.needsPaste && app.prefill){
+  if(plan.mode === "share"){
+    note = '<p class="launch-note">📤 Toque em Conversar e escolha o ' + app.name +
+      ' na janelinha que abrir: as instruções completas vão junto, já na caixa de mensagem.</p>';
+  }else if(plan.needsPaste && app.prefill){
     note = '<p class="launch-note">📋 Instruções longas: um toque copia tudo completinho e abre no ' + app.name +
       ' com um pedido curto. Lá, cole o texto copiado e envie.</p>';
   }else if(prefs.app === "gemini"){
@@ -1316,21 +1320,23 @@ document.getElementById("clearSearch").addEventListener("click", function(){
 
 
 /* ===== Conversa direta no app de IA, em um toque =====
-   Toque em Conversar abre direto no app escolhido (ChatGPT, Claude,
-   Gemini ou Muse) ja com as instrucoes da assistente, sem tela
+   Toque em Conversar leva as instrucoes da assistente junto para o
+   app escolhido (ChatGPT, Claude, Gemini ou Muse), sem tela
    intermediaria e sem texto gigante no portal.
    - ChatGPT (chatgpt.com/?q=) e Claude (claude.ai/new?q=) leem o
-     texto do link e abrem a conversa preenchida (no celular, o link
-     abre o app quando ele esta instalado).
-   - O Gemini e o Muse (muse.ai/join, codigo WJCAVQ) nao aceitam
-     abrir preenchidos: o texto completo vai copiado e a membra so
-     cola e envia.
-   - Instrucoes longas demais para o link vao
-     copiadas automaticamente, completinhas em texto, e o app abre
-     com um pedido curto e profissional pedindo para colar. Nada das
-     instrucoes e cortado.
-   - Se o app nao abrir ou nao mostrar o texto, uma barra de reserva
-     fica no portal com Abrir de novo e Copiar de novo pra colar.
+     texto do link e abrem a conversa preenchida, mas so quando o
+     link e curto: no celular, link longo abre o app vazio, sem as
+     instrucoes. Por isso o preenchimento pelo link so e usado
+     quando o texto codificado cabe em PREFILL_LIMIT.
+   - Instrucoes que nao cabem no link, e o Gemini (que nao aceita
+     abrir preenchido), vao pelo compartilhamento do celular: a
+     janelinha do aparelho abre, a membra escolhe o app e o texto
+     completo chega junto, ja na caixa de mensagem do app.
+   - Sem compartilhamento (computador) e no Muse (muse.ai/join,
+     codigo WJCAVQ), o texto completo vai copiado no mesmo toque e
+     a membra cola e envia. Nada das instrucoes e cortado.
+   - Uma barra de reserva fica no portal com Abrir de novo e
+     Copiar de novo pra colar, caso o texto nao apareca no app.
    Nenhuma chave secreta entra nesta pagina e nenhuma conversa e
    fingida aqui dentro: quem responde e o app de IA da membra. */
 var APPS = {
@@ -1339,23 +1345,30 @@ var APPS = {
   gemini: { name: "Gemini",  prefill: "",                          plain: "https://gemini.google.com/app" },
   muse:   { name: "Muse",    prefill: "",                          plain: "https://muse.ai/join" }
 };
-/* Os quatro aplicativos abrem direto pelo link real
-   (target _blank), sem window.open e sem preventDefault, como
-   combinado: um toque em Conversar sai do portal e abre o
-   aplicativo escolhido. As instrucoes completas sao copiadas
-   no mesmo toque para colar quando o app nao aceita abrir
-   preenchido (Gemini e Muse) ou quando sao longas demais. */
+/* Os aplicativos abrem direto pelo link real (target _blank),
+   sem window.open, como combinado. A unica excecao e quando as
+   instrucoes nao cabem no link: ai o toque abre o
+   compartilhamento do celular para o texto ir junto, porque
+   link longo abre o app vazio. As instrucoes completas tambem
+   sao copiadas no mesmo toque, de reserva, para colar. */
 function targetForApp(appId){ return "_blank"; }
 function relForApp(appId){ return "noopener"; }
 var MUSE_URL = "https://muse.ai/join";
-var PREFILL_LIMIT = 6000;
-var LONG_ENCODED_LIMIT = 5700;
+/* Teto do texto codificado no link: acima disso o app no celular
+   ignora o texto e abre vazio (testes de aparelho, nov/2026). */
+var PREFILL_LIMIT = 1900;
+/* Teto do texto pelo compartilhamento: acima disso, copiar e colar. */
+var SHARE_LIMIT = 30000;
 function encodedLength(text){
   try{ return encodeURIComponent(text || "").length; }
   catch(e){ return (text || "").length * 2; }
 }
+function canShareText(){
+  return !!(navigator.share &&
+    window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+}
 function isLongAssistant(a){
-  return !!a && encodedLength(a.instructions) > LONG_ENCODED_LIMIT;
+  return !!a && encodedLength(packageFor(a, "")) > PREFILL_LIMIT;
 }
 var chatAssistant = null;
 var lastLaunch = null;
@@ -1370,10 +1383,11 @@ function starterRequest(){
     "e acolhedora, fazendo uma pergunta de cada vez.";
 }
 function packageFor(a, request){
-  return "Olá! Quero conversar com a assistente \"" + a.name + "\", da Dani Studio IA.\n" +
-    "Siga as instruções dela abaixo, do jeitinho que estão, e comece de forma acolhedora.\n\n" +
-    "[INSTRUÇÕES DA ASSISTENTE]\n" + a.instructions + "\n[FIM DAS INSTRUÇÕES]\n\n" +
-    "Meu pedido: " + (request || starterRequest());
+  /* Cabecalho curto de proposito: cada letra a mais pode tirar a
+     assistente do preenchimento pelo link no celular. */
+  return "Você é a assistente \"" + a.name + "\", da Dani Studio IA. " +
+    "Siga estas instruções, do jeitinho que estão:\n\n" +
+    a.instructions + "\n\nMeu pedido: " + (request || starterRequest());
 }
 function pastePromptFor(a, request){
   return "Olá! Quero conversar com a assistente \"" + a.name + "\", da Dani Studio IA.\n\n" +
@@ -1385,21 +1399,36 @@ function pastePromptFor(a, request){
 function launchPlan(a, request, appId){
   var app = APPS[appId] || APPS.gpt;
   var full = packageFor(a, request);
-  var plan = { appId: appId, appName: app.name, href: app.plain,
+  var plan = { appId: appId, appName: app.name, href: app.plain, mode: "paste",
     prefilled: false, needsPaste: true, long: encodedLength(full) > PREFILL_LIMIT,
     copy: full, request: request || "" };
   if(app.prefill && !plan.long){
+    /* Cabe no link: um toque abre o app ja preenchido. */
     plan.href = app.prefill + encodeURIComponent(full);
+    plan.mode = "prefill";
     plan.prefilled = true;
     plan.needsPaste = false;
-  }else if(app.prefill && plan.long){
-    /* Longa demais para o link: abre com pedido curto e as instrucoes
-       completas vao copiadas para colar, sem corte. */
-    plan.href = app.prefill + encodeURIComponent(pastePromptFor(a, request));
+  }else{
+    if(app.prefill){
+      /* Reserva de colar: o app abre com pedido curto e as instrucoes
+         completas vao copiadas, sem corte. */
+      plan.href = app.prefill + encodeURIComponent(pastePromptFor(a, request));
+    }
+    if(appId !== "muse" && canShareText() && full.length <= SHARE_LIMIT){
+      /* Nao cabe no link (ou o app nao le o link, como o Gemini):
+         o texto completo vai junto pelo compartilhamento do celular.
+         O href acima fica de reserva no botao Abrir de novo. */
+      plan.mode = "share";
+      plan.needsPaste = false;
+    }
   }
   return plan;
 }
 function copyTextSync(text){
+  /* Copia de dois jeitos com o mesmo texto: o sincrono, que termina
+     antes de o app abrir, e o moderno, que funciona onde o sincrono
+     falha (iPhone). Um dos dois segura o texto pra colar. */
+  var ok = false;
   try{
     var ta = document.createElement("textarea");
     ta.value = text;
@@ -1409,12 +1438,13 @@ function copyTextSync(text){
     document.body.appendChild(ta);
     ta.select();
     ta.setSelectionRange(0, text.length);
-    var ok = document.execCommand("copy");
+    ok = document.execCommand("copy");
     document.body.removeChild(ta);
-    if(ok) return true;
   }catch(e){}
-  copyText(text).catch(function(){});
-  return false;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(function(){});
+  }
+  return ok;
 }
 function showLaunchBar(a, plan){
   lastLaunch = { assistant: a, plan: plan };
@@ -1427,6 +1457,10 @@ function showLaunchBar(a, plan){
   }else if(plan.prefilled){
     msg = "<b>" + esc(a.name) + "</b> abrindo no " + plan.appName +
       ", já preenchida. É só enviar. Se o texto não aparecer, ele está copiado para colar.";
+  }else if(plan.mode === "share"){
+    msg = "<b>" + esc(a.name) + "</b>: escolha o <b>" + plan.appName +
+      "</b> na janelinha que abriu e as instruções completas vão junto, " +
+      "já na caixa de mensagem. Se não aparecerem, elas estão copiadas: cole e envie.";
   }else if(plan.long && (APPS[plan.appId] || {}).prefill){
     msg = "<b>" + esc(a.name) + "</b> abrindo no " + plan.appName + " com um pedido curto. " +
       "As <b>instruções completas estão copiadas</b>: no app, toque e segure na caixa de mensagem, " +
@@ -1457,19 +1491,16 @@ function hideLaunchBar(){
 function launchSideEffects(a, plan){
   remember(a.id);
   updateDockLinks();
-  if(plan.appId === "muse" && navigator.clipboard && navigator.clipboard.writeText){
-    /* Muse: copia assincrona, sem criar textarea nem roubar o foco
-       durante o toque, para nao atrapalhar a abertura direta. */
-    navigator.clipboard.writeText(plan.copy).catch(function(){ copyTextSync(plan.copy); });
-  }else{
-    copyTextSync(plan.copy);
-  }
+  /* Copia as instrucoes completas no mesmo toque, de reserva,
+     em todos os aplicativos, inclusive o Muse. */
+  copyTextSync(plan.copy);
   showLaunchBar(a, plan);
 }
-/* Um toque e vai direto, nos quatro aplicativos: copia as
-   instrucoes completas no mesmo toque e NAO cancela o link,
-   quem navega e o proprio link real em nova janela, abrindo
-   direto no aplicativo escolhido. */
+/* Um toque e vai direto: copia as instrucoes completas e NAO
+   cancela o link, quem navega e o proprio link real em nova
+   janela, abrindo direto no aplicativo escolhido. So quando o
+   texto nao cabe no link e que o toque abre o compartilhamento
+   do celular, para as instrucoes irem junto de verdade. */
 document.addEventListener("click", function(ev){
   var el = ev.target.closest ? ev.target.closest("a[data-launch]") : null;
   if(!el) return;
@@ -1490,8 +1521,20 @@ document.addEventListener("click", function(ev){
   el.rel = relForApp(appId);
   setDock(false);
   launchSideEffects(a, plan);
-  /* Sem preventDefault para nenhum aplicativo: o navegador segue
-     o link real e abre direto no app escolhido. */
+  if(plan.mode === "share"){
+    /* O link abriria o app vazio: em vez de navegar, entrega o
+       texto completo pelo compartilhamento do celular. A barra de
+       reserva ja esta na tela com Abrir de novo e Copiar de novo,
+       caso ela feche a janelinha ou o texto nao apareca. */
+    ev.preventDefault();
+    try{
+      var shared = navigator.share({ text: plan.copy });
+      if(shared && shared.catch) shared.catch(function(){});
+    }catch(e){}
+    return;
+  }
+  /* Nos outros casos, sem preventDefault: o navegador segue o
+     link real e abre direto no app escolhido. */
 });
 document.getElementById("launchClose").addEventListener("click", hideLaunchBar);
 document.getElementById("launchRetry").addEventListener("click", function(){
@@ -1513,14 +1556,21 @@ function renderAppPicker(){
     b.setAttribute("aria-pressed", String(b.getAttribute("data-dock-app") === prefs.app));
   });
   var note = document.getElementById("appNote");
+  var share = canShareText();
   if(prefs.app === "gemini"){
-    note.textContent = "No Gemini, as instruções completas vão copiadas em texto: abra, cole e envie.";
+    note.textContent = share
+      ? "No Gemini, toque em Conversar e escolha o Gemini na janelinha que abrir: as instruções completas vão junto, já na caixa de mensagem."
+      : "No Gemini, as instruções completas vão copiadas em texto: abra, cole e envie.";
   }else if(prefs.app === "muse"){
     note.textContent = "Um toque abre direto no Muse, com as instruções completas copiadas: lá, cole e envie. Código escrito: WJCAVQ.";
   }else if(prefs.app === "claude"){
-    note.textContent = "O Claude abre já preenchido. Instruções longas vão copiadas completinhas em texto: é só colar lá e enviar.";
+    note.textContent = share
+      ? "O Claude abre já preenchido. Nas instruções longas, toque em Conversar e escolha o Claude na janelinha: o texto completo vai junto."
+      : "O Claude abre já preenchido. Instruções longas vão copiadas completinhas em texto: é só colar lá e enviar.";
   }else{
-    note.textContent = "O ChatGPT abre já preenchido. Instruções longas vão copiadas completinhas em texto: é só colar lá e enviar.";
+    note.textContent = share
+      ? "O ChatGPT abre já preenchido. Nas instruções longas, toque em Conversar e escolha o ChatGPT na janelinha: o texto completo vai junto."
+      : "O ChatGPT abre já preenchido. Instruções longas vão copiadas completinhas em texto: é só colar lá e enviar.";
   }
 }
 function setApp(appId){
@@ -1575,9 +1625,12 @@ function openChat(a, preset){
   document.getElementById("chatInput").value = preset || "";
   var longNote = document.getElementById("chatLongNote");
   if(isLongAssistant(a)){
-    longNote.innerHTML = "📋 <b>Instruções longas, completinhas em texto:</b> um toque copia tudo automaticamente. " +
-      "No ChatGPT e no Claude o app abre com um pedido curto: lá, cole o texto copiado e envie. " +
-      "No Gemini e no Muse, cole o texto completo e envie.";
+    longNote.innerHTML = canShareText()
+      ? "📤 <b>Instruções longas, completinhas:</b> toque no app e escolha ele na janelinha que abrir, " +
+        "o texto completo vai junto, já na caixa de mensagem. No Muse, o texto vai copiado: cole e envie."
+      : "📋 <b>Instruções longas, completinhas em texto:</b> um toque copia tudo automaticamente. " +
+        "No ChatGPT e no Claude o app abre com um pedido curto: lá, cole o texto copiado e envie. " +
+        "No Gemini e no Muse, cole o texto completo e envie.";
     longNote.style.display = "block";
   }else{
     longNote.style.display = "none";
@@ -1615,6 +1668,7 @@ function updateComposerLinks(){
       var small = el.querySelector("small");
       if(small){
         small.textContent = plan.prefilled ? "abre já preenchido ↗"
+          : plan.mode === "share" ? "📤 escolha na janelinha, texto vai junto"
           : pair[1] === "muse" ? "abre direto · instruções copiadas pra colar · código WJCAVQ"
           : pair[1] === "gemini" ? "texto copiado, é só colar ↗"
           : "📋 copia tudo, cole lá ↗";
