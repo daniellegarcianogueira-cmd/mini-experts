@@ -762,6 +762,22 @@
     .journey-close-cta p{font-size:18.5px;line-height:1.55}
     .journey-close-cta .btn{width:100%;min-height:64px;font-size:19px}
   }
+
+  /* ===== Link curto das instrucoes ===== */
+  .mode-picker{margin:0 0 18px}
+  .mode-picker .lbl{display:block;font-weight:700;font-size:16.5px;color:var(--muted);margin:0 0 8px}
+  .badge.link-mode{background:rgba(47,224,140,.18);color:#b9f4d4;border-color:rgba(47,224,140,.55)}
+  .instruction-view{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+  .instruction-view h1{font-size:clamp(32px,6vw,48px)}
+  .instruction-view .role{font-size:19px}
+  .instruction-view pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;
+    font-size:18px;line-height:1.65;background:rgba(42,17,69,.8);
+    border:1.5px solid var(--line);border-radius:20px;padding:22px}
+  .instruction-view .back{display:inline-flex;margin-bottom:18px;font-weight:700;color:var(--gold)}
+  @media (max-width:860px){
+    .mode-picker .app-seg{display:flex;width:100%}
+    .mode-picker .app-seg button{flex:1 1 40%}
+  }
 </style>
 </head>
 <body>
@@ -781,6 +797,14 @@
           <button type="button" data-app="muse" aria-pressed="false">Muse</button>
         </div>
         <p class="app-note" id="appNote" role="status"></p>
+      </div>
+      <div class="mode-picker">
+        <span class="lbl" id="modePickerLabel">Como as instruções vão junto:</span>
+        <div class="app-seg" role="group" aria-labelledby="modePickerLabel">
+          <button type="button" data-mode="full" aria-pressed="true">Texto completo</button>
+          <button type="button" data-mode="link" aria-pressed="false">🔗 Link curto</button>
+        </div>
+        <p class="app-note" id="modeNote" role="status"></p>
       </div>
       <a class="muse-invite" href="https://muse.ai/join" target="_blank" rel="noopener">
         <span>✨ <b>Entre no Muse</b> para conversar com suas assistentes por lá</span>
@@ -808,7 +832,7 @@
   <section class="howto" aria-label="Como usar o portal">
     <div class="step"><span class="num">1</span><span><b>Escolha</b> sua assistente.</span></div>
     <div class="step"><span class="num">2</span><span>Toque em <b>Conversar</b>.</span></div>
-    <div class="step"><span class="num">3</span><span><b>Envie</b> no app de IA. As instruções vão junto: já preenchidas, pela janelinha de compartilhar do celular, ou copiadas pra colar.</span></div>
+    <div class="step"><span class="num">3</span><span><b>Envie</b> no app de IA, pelo <b>texto completo</b> ou pelo <b>link curto</b> das instruções. Prontinho, ela já responde como sua especialista.</span></div>
   </section>
 
   <div class="toolbar">
@@ -847,6 +871,7 @@
       <div class="sheet-body"><pre id="sheetText"></pre></div>
       <div class="sheet-foot">
         <button class="btn primary" id="sheetCopy" type="button">📋 Copiar instruções completas</button>
+        <button class="btn ghost" id="sheetCopyLink" type="button">🔗 Copiar link curto dela</button>
         <button class="btn ghost" id="sheetBack" type="button">Voltar</button>
       </div>
     </div>
@@ -938,6 +963,8 @@
   </div>
 </div>
 
+<div class="instruction-view" id="instructionView" hidden></div>
+
 <div class="launch-bar" id="launchBar" role="status" aria-live="polite">
   <p id="launchBarText"></p>
   <a class="btn retry" id="launchRetry" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir no app ↗</a>
@@ -968,6 +995,7 @@ function loadPrefs(){
       var j = (p.journey && typeof p.journey === "object") ? p.journey : {};
       return {
         app: ["gpt","claude","gemini","muse"].indexOf(p.app) >= 0 ? p.app : "gpt",
+        mode: p.mode === "link" ? "link" : "full",
         favorites: Array.isArray(p.favorites) ? p.favorites.filter(function(id){ return typeof id === "string"; }) : [],
         recent: Array.isArray(p.recent) ? p.recent.filter(function(id){ return typeof id === "string"; }).slice(0,8) : [],
         journey: {
@@ -978,7 +1006,7 @@ function loadPrefs(){
       };
     }
   }catch(e){}
-  return { app: "gpt", favorites: [], recent: [], journey: { path: "", steps: [], days: [] } };
+  return { app: "gpt", mode: "full", favorites: [], recent: [], journey: { path: "", steps: [], days: [] } };
 }
 function savePrefs(){
   try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); }catch(e){}
@@ -1110,7 +1138,8 @@ function cardHtml(a){
   if(isNew(a)) badges += '<span class="badge new">✨ Nova</span>';
   badges += '<span class="badge">' + esc(a.category) + '</span>';
   badges += '<span class="badge access-copy">⚡ Abre direto no app</span>';
-  if(plan.mode === "share") badges += '<span class="badge paste">📤 Instruções vão junto</span>';
+  if(plan.mode === "link" || plan.mode === "link-paste") badges += '<span class="badge link-mode">🔗 Link curto das instruções</span>';
+  else if(plan.mode === "share") badges += '<span class="badge paste">📤 Instruções vão junto</span>';
   else if(!plan.prefilled) badges += '<span class="badge paste">📋 Instruções completas pra colar</span>';
   (a.tags || []).forEach(function(t){ badges += '<span class="badge">' + esc(t) + '</span>'; });
 
@@ -1126,7 +1155,11 @@ function cardHtml(a){
     actions += '<a class="btn ghost" href="' + esc(a.referenceImage) + '" download data-act="open" data-id="' + a.id + '">Baixar imagem de referência</a>';
   }
   var note = "";
-  if(plan.mode === "share"){
+  if(plan.mode === "link"){
+    note = '<p class="launch-note">🔗 Link curto: o ' + app.name + ' abre com uma frase curta e o link das instruções completas dela. É só enviar.</p>';
+  }else if(plan.mode === "link-paste"){
+    note = '<p class="launch-note">🔗 Link curto: a frase curta com o link das instruções vai copiada. No ' + app.name + ', cole e envie.</p>';
+  }else if(plan.mode === "share"){
     note = '<p class="launch-note">📤 Toque em Conversar e escolha o ' + app.name +
       ' na janelinha que abrir: as instruções completas vão junto, já na caixa de mensagem.</p>';
   }else if(plan.needsPaste && app.prefill){
@@ -1243,6 +1276,16 @@ document.getElementById("sheetBack").addEventListener("click", closeSheet);
 document.getElementById("sheetCopy").addEventListener("click", function(){
   if(sheetAssistant) doCopy(sheetAssistant, this);
 });
+document.getElementById("sheetCopyLink").addEventListener("click", function(){
+  if(!sheetAssistant) return;
+  var btn = this;
+  copyText(instructionUrl(sheetAssistant)).then(function(){
+    toast("Link curto de " + sheetAssistant.name + " copiado. 🔗");
+    var old = btn.textContent;
+    btn.textContent = "Link copiado ✓";
+    window.setTimeout(function(){ btn.textContent = old; }, 2000);
+  }).catch(function(){ toast("Não consegui copiar o link agora. Tenta de novo."); });
+});
 document.getElementById("overlay").addEventListener("click", function(ev){
   if(ev.target === this || ev.target.classList.contains("sheet-wrap")) closeSheet();
 });
@@ -1337,8 +1380,7 @@ document.getElementById("clearSearch").addEventListener("click", function(){
      a membra cola e envia. Nada das instrucoes e cortado.
    - Uma barra de reserva fica no portal com Abrir de novo e
      Copiar de novo pra colar, caso o texto nao apareca no app.
-   Nenhuma chave secreta entra nesta pagina e nenhuma conversa e
-   fingida aqui dentro: quem responde e o app de IA da membra. */
+   Quem responde e o app de IA da membra, com as instrucoes dela. */
 var APPS = {
   gpt:    { name: "ChatGPT", prefill: "https://chatgpt.com/?q=",   plain: "https://chatgpt.com/" },
   claude: { name: "Claude",  prefill: "https://claude.ai/new?q=", plain: "https://claude.ai/new" },
@@ -1389,6 +1431,17 @@ function packageFor(a, request){
     "Siga estas instruções, do jeitinho que estão:\n\n" +
     a.instructions + "\n\nMeu pedido: " + (request || starterRequest());
 }
+var PORTAL_BASE = "https://mini.danistudioia.com.br/";
+function instructionUrl(a){
+  return PORTAL_BASE + "assets/a/" + a.id + ".txt";
+}
+function linkPromptFor(a, request){
+  return "Leia as instruções completas da assistente \"" + a.name + "\", da Dani Studio IA, neste link:\n" +
+    instructionUrl(a) + "\n\n" +
+    "Assuma o papel dela e siga tudo o que está lá, sem resumir e sem pular nenhuma parte. " +
+    "Se você não conseguir abrir o link, me avise logo na primeira resposta.\n\n" +
+    "Meu pedido: " + (request || starterRequest());
+}
 function pastePromptFor(a, request){
   return "Olá! Quero conversar com a assistente \"" + a.name + "\", da Dani Studio IA.\n\n" +
     "As instruções completas dela estão copiadas neste aparelho. " +
@@ -1398,6 +1451,20 @@ function pastePromptFor(a, request){
 }
 function launchPlan(a, request, appId){
   var app = APPS[appId] || APPS.gpt;
+  if(prefs.mode === "link"){
+    /* Link curto: frase curta com o link das instrucoes
+       completas dela no dominio da Dani. Cabe em qualquer app. */
+    var short = linkPromptFor(a, request);
+    var linkPlan = { appId: appId, appName: app.name, href: app.plain, mode: "link-paste",
+      prefilled: false, needsPaste: true, long: false, copy: short, request: request || "" };
+    if(app.prefill){
+      linkPlan.href = app.prefill + encodeURIComponent(short);
+      linkPlan.mode = "link";
+      linkPlan.prefilled = true;
+      linkPlan.needsPaste = false;
+    }
+    return linkPlan;
+  }
   var full = packageFor(a, request);
   var plan = { appId: appId, appName: app.name, href: app.plain, mode: "paste",
     prefilled: false, needsPaste: true, long: encodedLength(full) > PREFILL_LIMIT,
@@ -1450,7 +1517,14 @@ function showLaunchBar(a, plan){
   lastLaunch = { assistant: a, plan: plan };
   var bar = document.getElementById("launchBar");
   var msg;
-  if(plan.appId === "muse"){
+  if(plan.mode === "link"){
+    msg = "<b>" + esc(a.name) + "</b> abrindo no " + plan.appName +
+      " com a <b>frase curta e o link das instruções</b> já preenchidos. É só enviar e ela lê o link. " +
+      "Se ela disser que não conseguiu abrir, volte aqui e troque para Texto completo.";
+  }else if(plan.mode === "link-paste"){
+    msg = "<b>" + esc(a.name) + "</b> abrindo no " + plan.appName + ". " +
+      "A <b>frase curta com o link das instruções está copiada</b>: cole na caixa de mensagem e envie.";
+  }else if(plan.appId === "muse"){
     msg = "<b>" + esc(a.name) + "</b> abrindo direto no Muse. " +
       "As <b>instruções completas estão copiadas</b>: no Muse, toque e segure na caixa de mensagem, " +
       "toque em <b>Colar</b> e envie. Código do Muse: <b>WJCAVQ</b>.";
@@ -1482,7 +1556,7 @@ function showLaunchBar(a, plan){
   copyBtn.textContent = plan.appId === "muse"
     ? "📋 Copiar instruções de novo pra colar"
     : "📋 Copiar de novo pra colar";
-  bar.classList.toggle("muse-mode", plan.appId === "muse");
+  bar.classList.toggle("muse-mode", plan.appId === "muse" && prefs.mode !== "link");
   bar.classList.add("show");
 }
 function hideLaunchBar(){
@@ -1589,6 +1663,32 @@ document.addEventListener("click", function(ev){
   if(!b) return;
   setApp(b.getAttribute("data-app") || b.getAttribute("data-dock-app"));
 });
+function renderModePicker(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === prefs.mode));
+  });
+  document.getElementById("modeNote").textContent = prefs.mode === "link"
+    ? "Conversar abre o app com uma frase curta e o link das instruções completas dela. É só enviar."
+    : "As instruções completas vão junto, preenchidas, pelo compartilhar ou copiadas pra colar.";
+}
+function setMode(mode){
+  if(mode !== "link" && mode !== "full") return;
+  prefs.mode = mode;
+  savePrefs();
+  renderModePicker();
+  render();
+  updateDockLinks();
+  if(document.getElementById("journeyOverlay").classList.contains("open")) renderJourney();
+  if(chatAssistant) updateComposerLinks();
+  toast(mode === "link"
+    ? "Link curto ligado. Toque em Conversar numa assistente. 🔗"
+    : "Texto completo ligado. Toque em Conversar numa assistente. 💗");
+}
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest ? ev.target.closest("[data-mode]") : null;
+  if(!b) return;
+  setMode(b.getAttribute("data-mode"));
+});
 function updateDockLinks(){
   var last = prefs.recent.filter(function(id){ return byId[id]; })[0];
   var a = byId[last] || byId[NEW_ID];
@@ -1624,7 +1724,11 @@ function openChat(a, preset){
   }).join("");
   document.getElementById("chatInput").value = preset || "";
   var longNote = document.getElementById("chatLongNote");
-  if(isLongAssistant(a)){
+  if(prefs.mode === "link"){
+    longNote.innerHTML = "🔗 <b>Link curto:</b> uma frase curta com o link das instruções completas dela vai junto. " +
+      "No ChatGPT e no Claude já vai preenchida. No Gemini e no Muse vai copiada, é só colar e enviar.";
+    longNote.style.display = "block";
+  }else if(isLongAssistant(a)){
     longNote.innerHTML = canShareText()
       ? "📤 <b>Instruções longas, completinhas:</b> toque no app e escolha ele na janelinha que abrir, " +
         "o texto completo vai junto, já na caixa de mensagem. No Muse, o texto vai copiado: cole e envie."
@@ -1667,7 +1771,9 @@ function updateComposerLinks(){
       el.classList.toggle("chosen", prefs.app === pair[1]);
       var small = el.querySelector("small");
       if(small){
-        small.textContent = plan.prefilled ? "abre já preenchido ↗"
+        small.textContent = plan.mode === "link" ? "🔗 frase curta + link, já preenchido ↗"
+          : plan.mode === "link-paste" ? "🔗 frase curta copiada, é só colar ↗"
+          : plan.prefilled ? "abre já preenchido ↗"
           : plan.mode === "share" ? "📤 escolha na janelinha, texto vai junto"
           : pair[1] === "muse" ? "abre direto · instruções copiadas pra colar · código WJCAVQ"
           : pair[1] === "gemini" ? "texto copiado, é só colar ↗"
@@ -2052,8 +2158,35 @@ document.getElementById("journeyBody").addEventListener("click", function(ev){
   }
 });
 
+
+/* Pagina limpa das instrucoes: mini.danistudioia.com.br/?a=<id>
+   O link curto enviado para a IA aponta para o texto puro em
+   assets/a/<id>.txt. Esta versao e para ler no navegador. */
+function showInstructionView(){
+  var id = "";
+  try{ id = new URLSearchParams(window.location.search).get("a") || ""; }catch(e){}
+  var a = byId[id];
+  if(!a) return;
+  var view = document.getElementById("instructionView");
+  view.innerHTML =
+    '<a class="back" href="./">← Voltar para o Portal das Assistentes 2.0</a>' +
+    '<p class="role">' + esc(a.role) + '</p>' +
+    '<h1>' + esc(a.name) + '</h1>' +
+    '<p class="intro">Instruções completas desta assistente, da Dani Studio IA. ' +
+    'Link curto dela: <b>' + esc(instructionUrl(a)) + '</b></p>' +
+    '<pre></pre>';
+  view.querySelector("pre").textContent = a.instructions;
+  view.hidden = false;
+  document.querySelector(".wrap").style.display = "none";
+  document.getElementById("dock").style.display = "none";
+  document.title = a.name + " · Instruções · Dani Studio IA";
+}
+
+
 renderAppPicker();
+renderModePicker();
 renderTabs();
+showInstructionView();
 renderCats();
 render();
 updateDockLinks();
