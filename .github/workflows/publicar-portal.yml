@@ -1,0 +1,16 @@
+name: Publicar Portal das Assistentes 2.0
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear para index.html
+        run: |
+          git config user.name "daniellegarcianogueira-cmd"
+          git config user.email "daniellegarcianogueira-cmd@users.noreply.github.com"
+          git mv -f portal-das-assistentes-2-0.html index.html
+          git commit -m "Publica Portal das Assistentes 2.0 com EDITOR PRO STUDIO IA como index.html"
+          git push origin HEAD:main
