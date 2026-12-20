@@ -1,0 +1,47 @@
+name: Publicar Criativos e Carrosseis Animados
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inserir assistente no Portal
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          index_path = Path('index.html')
+          html = index_path.read_text(encoding='utf-8')
+          instructions = Path('assets/a/criativos-e-carrosseis-animados.txt').read_text(encoding='utf-8').strip()
+          entry = {
+              'id': 'criativos-e-carrosseis-animados',
+              'name': 'Criativos e Carrosséis Animados',
+              'role': 'Criativos de anúncio animados e carrosséis animados com a tua personagem e gatilhos mentais através das cores',
+              'description': 'Criativos de anúncio animados e carrosséis animados com a tua Gêmea Digital, bonequinha ou personagem, brincando com as cores e gatilhos mentais através das cores: pink neon desejo, laranja energia, verde limão botão e avanço, ameixa confiança.',
+              'category': 'Imagens e Artes Criativas',
+              'symbol': '🎬',
+              'link': None,
+              'tags': ['Criativo animado', 'Carrossel animado', 'Anúncio', 'Cores', 'Personagem'],
+              'instructions': instructions,
+              'cats': ['images', 'instagram', 'business', 'branding'],
+              'addedAt': '2026-12-20',
+          }
+          anchor = 'var DATA = {"assistants":['
+          assert anchor in html, 'ancora DATA nao encontrada'
+          assert entry['id'] not in html, 'assistente ja existe'
+          html = html.replace(anchor, anchor + json.dumps(entry, ensure_ascii=False, separators=(',', ':')) + ',', 1)
+          html = html.replace('var NEW_ID = "editor-pro-studio-ia";', 'var NEW_ID = "criativos-e-carrosseis-animados";', 1)
+          index_path.write_text(html, encoding='utf-8')
+          print('entrada inserida')
+          PY
+      - name: Publicar no repositorio
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/publicar-criativos.yml
+          git add index.html
+          git commit -m 'Adiciona Criativos e Carrosseis Animados ao Portal (161 assistentes)'
+          git push
